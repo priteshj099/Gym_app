@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE - Membership Plans</title>
+    <link rel="stylesheet" href="plans.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <h1>FORGE</h1>
+            </div>
+            <p class="tagline">Choose Your Fitness Journey</p>
+        </div>
+
+        <!-- Plans Section -->
+        <div class="plans-container">
+            <div class="section-header">
+                <h2>Membership Plans</h2>
+                <p class="section-subtitle">Select the perfect plan for your fitness goals</p>
+            </div>
+
+            <div class="plans-grid">
+                <!-- Monthly Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="plan-title">Monthly</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">1,000</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> All equipment usage</li>
+                            <li><i class="fas fa-check"></i> Locker facility</li>
+                            <li><i class="fas fa-check"></i> Basic fitness consultation</li>
+                            <li><i class="fas fa-check"></i> Shower service</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="pay-btn" onclick="handlePayment('monthly', 1000)">
+                        <i class="fas fa-credit-card"></i>
+                        Pay Now
+                    </button>
+                </div>
+
+                <!-- 3 Months Plan -->
+                <div class="plan-card popular">
+                    <div class="popular-badge">
+                        <i class="fas fa-star"></i>
+                        Most Popular
+                    </div>
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <h3 class="plan-title">3 Months</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">2,400</span>
+                            <span class="period">/3 months</span>
+                        </div>
+                        <div class="savings">Save ₹600!</div>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> All equipment usage</li>
+                            <li><i class="fas fa-check"></i> Locker facility</li>
+                            <li><i class="fas fa-check"></i> Personal trainer consultation</li>
+                            <li><i class="fas fa-check"></i> Nutrition guidance</li>
+                            <li><i class="fas fa-check"></i> Shower service</li>
+                            <li><i class="fas fa-check"></i> Group classes access</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="pay-btn" onclick="handlePayment('quarterly', 2400)">
+                        <i class="fas fa-credit-card"></i>
+                        Pay Now
+                    </button>
+                </div>
+
+                <!-- Yearly Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <h3 class="plan-title">Yearly</h3>
+                        <div class="plan-price">
+                            <span class="currency">₹</span>
+                            <span class="amount">7,000</span>
+                            <span class="period">/year</span>
+                        </div>
+                        <div class="savings">Save ₹5,000!</div>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> All equipment usage</li>
+                            <li><i class="fas fa-check"></i> Locker facility</li>
+                            <li><i class="fas fa-check"></i> Dedicated personal trainer</li>
+                            <li><i class="fas fa-check"></i> Custom nutrition plan</li>
+                            <li><i class="fas fa-check"></i> Shower service</li>
+                            <li><i class="fas fa-check"></i> All group classes</li>
+                            <li><i class="fas fa-check"></i> Priority booking</li>
+                            <li><i class="fas fa-check"></i> Free guest passes (2/month)</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="pay-btn" onclick="handlePayment('yearly', 7000)">
+                        <i class="fas fa-credit-card"></i>
+                        Pay Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure Payment</h4>
+                    <p>Your payment information is protected with bank-level security</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-undo"></i>
+                    <h4>Flexible Cancellation</h4>
+                    <p>Cancel anytime with 30-day notice period</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Get help whenever you need it from our support team</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-home">
+            <a href="Home.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Payment Confirmation</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="payment-details">
+                    <div class="selected-plan">
+                        <h4 id="selectedPlanTitle">Plan Selected</h4>
+                        <div class="plan-amount" id="selectedPlanAmount">₹0</div>
+                    </div>
+                    <div class="payment-methods">
+                        <h4>Select Payment Method</h4>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <span class="payment-label">
+                                    <i class="fas fa-credit-card"></i>
+                                    Credit/Debit Card
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="upi">
+                                <span class="payment-label">
+                                    <i class="fab fa-google-pay"></i>
+                                    UPI Payment
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="netbanking">
+                                <span class="payment-label">
+                                    <i class="fas fa-university"></i>
+                                    Net Banking
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+                <button class="confirm-pay-btn" onclick="processPayment()">
+                    <i class="fas fa-lock"></i>
+                    Secure Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="plans.js"></script>
+</body>
+</html>

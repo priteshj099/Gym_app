@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE - QR Attendance Scanner</title>
+    <link rel="stylesheet" href="attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+<div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo">
+                <img src="logo.png" height="60px">
+                <h1>FORGE</h1>
+            </div>
+            <p class="tagline">QR Attendance Scanner</p>
+        </div>
+
+        <!-- Scanner Card -->
+        <div class="scanner-card">
+            <div class="scanner-header">
+                <div class="scanner-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h2>Scan QR Code for Attendance</h2>
+                <p class="scanner-subtitle">Position the QR code within the scanner frame</p>
+            </div>
+
+            <!-- QR Scanner -->
+            <div class="scanner-container">
+                <div id="reader"></div>
+            </div>
+
+            <!-- Status Messages -->
+            <div class="status-container">
+                <div id="result" class="status-message success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <span class="message-text"></span>
+                </div>
+                <div id="error" class="status-message error-message" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span class="message-text"></span>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h4>Instructions:</h4>
+                <ul>
+                    <li><i class="fas fa-mobile-alt"></i> Hold your device steady</li>
+                    <li><i class="fas fa-expand"></i> Ensure QR code fits within the frame</li>
+                    <li><i class="fas fa-sun"></i> Make sure there's adequate lighting</li>
+                    <li><i class="fas fa-clock"></i> Wait for automatic scanning</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <a href="adminPreDash.html" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+            <a href="member.html" class="nav-btn">
+                <i class="fas fa-user"></i>
+                Member Page
+            </a>
+        </div>
+
+        <!-- NEW SECTION: Today's Check-ins -->
+        <div class="today-checkins-card">
+            <div class="card-header">
+                <h2>Today's Check-ins</h2>
+                <button id="refresh-button" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div id="checkins-list">
+                <!-- Check-in list will be rendered here by JavaScript -->
+            </div>
+        </div>
+        <!-- END OF NEW SECTION -->
+
+    </div>
+    <script src="attendance.js"></script>
+</body>
+</html>

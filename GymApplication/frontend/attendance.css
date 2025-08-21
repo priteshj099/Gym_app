@@ -1,0 +1,435 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styling */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            background-color: #001f54;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 28px;
+            margin-right: 20px;
+        }
+        
+        .logo h1 {
+            color: #001f54;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .tagline {
+            color: #666;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        /* Scanner Card */
+        .scanner-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 31, 84, 0.1);
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid #f1c40f;
+        }
+        
+        .scanner-header {
+            margin-bottom: 30px;
+        }
+        
+        .scanner-icon {
+            margin-bottom: 20px;
+        }
+        
+        .scanner-icon i {
+            font-size: 64px;
+            color: #001f54;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+            padding: 30px;
+            border-radius: 50%;
+            border: 4px solid #f1c40f;
+        }
+        
+        .scanner-card h2 {
+            color: #001f54;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .scanner-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Scanner Container */
+        .scanner-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        #reader {
+            width: 100%;
+            max-width: 500px;
+            border: 3px solid #f1c40f;
+            border-radius: 15px;
+            background: #fafbfc;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 31, 84, 0.1);
+        }
+        
+        /* QR Scanner Styling Override */
+        #reader > div {
+            border: none !important;
+        }
+        
+        #reader video {
+            border-radius: 10px !important;
+        }
+        
+        #reader__scan_region {
+            background: transparent !important;
+        }
+        
+        #reader__dashboard {
+            background: #f8f9fa !important;
+            border-radius: 10px !important;
+            margin-top: 15px !important;
+            padding: 15px !important;
+        }
+        
+        #reader__dashboard_section {
+            background: white !important;
+            border: 1px solid #e1e5e9 !important;
+            border-radius: 8px !important;
+            margin: 5px 0 !important;
+            padding: 10px !important;
+        }
+        
+        #reader__dashboard_section_csr button {
+            background: linear-gradient(135deg, #001f54 0%, #0029a3 100%) !important;
+            color: white !important;
+            border: none !important;
+            padding: 8px 16px !important;
+            border-radius: 6px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        #reader__dashboard_section_csr button:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 5px 15px rgba(0, 31, 84, 0.3) !important;
+        }
+        
+        /* Status Messages */
+        .status-container {
+            margin: 30px 0;
+        }
+        
+        .status-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .status-message i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #27ae60;
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #e74c3c;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: left;
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .instructions h4 {
+            color: #001f54;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .instructions li {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        .instructions li i {
+            color: #f1c40f;
+            margin-right: 12px;
+            font-size: 16px;
+            width: 20px;
+        }
+        
+        /* Navigation */
+        .navigation {
+            text-align: center;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            color: #001f54;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 31, 84, 0.1);
+            border: 2px solid #f1c40f;
+        }
+        
+        .nav-btn:hover {
+            background: #f1c40f;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(241, 196, 15, 0.3);
+        }
+        
+        .nav-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .scanner-card {
+                padding: 30px 20px;
+            }
+            
+            .scanner-card h2 {
+                font-size: 1.8rem;
+            }
+            
+            #reader {
+                max-width: 100%;
+                padding: 15px;
+            }
+            
+            .instructions {
+                text-align: center;
+            }
+            
+            .instructions li {
+                justify-content: center;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .scanner-card {
+                padding: 25px 15px;
+            }
+            
+            .scanner-icon i {
+                font-size: 48px;
+                padding: 20px;
+            }
+            
+            .status-message {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .status-message i {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #f1c40f;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* NEW CSS for Today's Check-ins */
+        .today-checkins-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 31, 84, 0.1);
+            margin-top: 40px;
+            border: 2px solid #f1c40f;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .today-checkins-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 15px;
+        }
+
+        .today-checkins-card h2 {
+            color: #001f54;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .refresh-btn {
+            background: #001f54;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #0029a3;
+            transform: translateY(-2px);
+        }
+
+        #checkins-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .checkin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e1e5e9;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .checkin-row .checkin-info {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .checkin-row .checkin-time {
+            font-size: 0.9em;
+            color: #666;
+            background: #e9ecef;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .no-checkins-message {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        /* New animation for the card */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

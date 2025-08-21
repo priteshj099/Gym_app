@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Header Styling */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.logo i {
+    background-color: #001f54;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 28px;
+    margin-right: 20px;
+}
+
+.logo h1 {
+    color: #001f54;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.tagline {
+    color: #666;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* Dashboard Card */
+.dashboard-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 31, 84, 0.1);
+    margin-bottom: 40px;
+    text-align: center;
+    border: 2px solid #f1c40f;
+}
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-icon {
+    margin-bottom: 20px;
+}
+
+.dashboard-icon i {
+    font-size: 64px;
+    color: #001f54;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+    padding: 30px;
+    border-radius: 50%;
+    border: 4px solid #f1c40f;
+}
+
+.dashboard-card h2 {
+    color: #001f54;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.dashboard-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Dashboard Options */
+.dashboard-options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.dashboard-option {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    border-left: 4px solid #f1c40f;
+}
+
+.dashboard-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 31, 84, 0.15);
+    border-color: #f1c40f;
+    background: white;
+}
+
+.option-icon {
+    margin-right: 20px;
+}
+
+.option-icon i {
+    font-size: 32px;
+    color: #001f54;
+    background: white;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0, 31, 84, 0.1);
+}
+
+.option-content {
+    flex: 1;
+    text-align: left;
+}
+
+.option-content h3 {
+    color: #001f54;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.option-content p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.option-arrow {
+    margin-left: 20px;
+}
+
+.option-arrow i {
+    font-size: 18px;
+    color: #f1c40f;
+    transition: transform 0.3s ease;
+}
+
+.dashboard-option:hover .option-arrow i {
+    transform: translateX(5px);
+}
+
+/* Quick Stats */
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #001f54 0%, #0029a3 100%);
+    border-radius: 15px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 31, 84, 0.3);
+}
+
+.stat-icon {
+    margin-right: 15px;
+}
+
+.stat-icon i {
+    font-size: 24px;
+    color: #f1c40f;
+    background: rgba(241, 196, 15, 0.2);
+    padding: 12px;
+    border-radius: 50%;
+}
+
+.stat-content h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.stat-content p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+/* Navigation */
+.navigation {
+    text-align: center;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    color: #001f54;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 31, 84, 0.1);
+    border: 2px solid #f1c40f;
+}
+
+.nav-btn:hover {
+    background: #f1c40f;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(241, 196, 15, 0.3);
+}
+
+.nav-btn i {
+    margin-right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+    
+    .dashboard-card {
+        padding: 30px 20px;
+    }
+    
+    .dashboard-card h2 {
+        font-size: 2rem;
+    }
+    
+    .dashboard-option {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .option-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .option-content {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    
+    .option-arrow {
+        margin-left: 0;
+    }
+    
+    .quick-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-card {
+        padding: 25px 15px;
+    }
+    
+    .dashboard-icon i {
+        font-size: 48px;
+        padding: 20px;
+    }
+    
+    .stat-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-card {
+    animation: fadeInUp 0.6s ease;
+}
+
+.dashboard-option {
+    animation: fadeInUp 0.6s ease;
+}
+
+.stat-item {
+    animation: fadeInUp 0.8s ease;
+}

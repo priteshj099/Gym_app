@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORGE - Login & Registration</title>
+  <link rel="stylesheet" href="login.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="logo.png" height="50px" />
+      <p id="logotext">FORGE</p>
+    </div>
+    <div class="location">
+      <img src="location.png" height="20px" />
+      <a href="https://www.google.com/maps/@18.5248706,73.6981533,11z">
+        <p id="headertext">LOCATION</p>
+      </a>
+    </div>
+    <div class="phone">
+      <img src="phone.png" height="25px" />
+      <a href="https://web.whatsapp.com/">
+        <p id="headertext">9765596776</p>
+      </a>
+    </div>
+    <div class="email">
+      <img src="email.png" height="25px" />
+      <a href="https://mail.google.com/mail/u/0/">
+        <p id="headertext">priteshj099@gmail.com</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mid Navbar + Form -->
+  <div class="main-content">
+    <!-- Navbar -->
+    <div class="mid">
+      <div class="goto">
+        <ul class="nav">
+          <li class="nav-item"><a href="Home.html">Home</a></li>
+          <li class="nav-item"><a href="About.html">About</a></li>
+          <li class="nav-item"><a href="comingsoon.html">Services</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+          <li class="nav-item"><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Flip Card Container -->
+        <div class="flip-card">
+            <div class="flip-card-inner" id="flipCard">
+                
+                <!-- Login Form (Front) -->
+                <div class="flip-card-front">
+                    <div class="form-container">
+                        <h2>Welcome Back</h2>
+                        <p class="subtitle">Sign in to continue your fitness journey</p>
+                        
+                        <form id="loginForm" class="auth-form">
+                            <div class="user-type-container">
+                                <label class="user-type-label">Login as:</label>
+                                <div class="user-type-options">
+                                    <label class="radio-option">
+                                        <input type="radio" name="userType" value="member" checked>
+                                        <span class="radio-label">
+                                            <span class="radio-custom"></span>
+                                            Member
+                                        </span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="userType" value="admin">
+                                        <span class="radio-label">
+                                            <span class="radio-custom"></span>
+                                            Admin
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye" id="loginPasswordIcon"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="remember">
+                                    <span class="checkmark"></span>
+                                    Remember me
+                                </label>
+                                <a href="#" class="forgot-link">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Sign In</button>
+                        </form>
+                        
+                        <div class="form-footer">
+                            <p>Don't have an account? 
+                                <button class="flip-btn" onclick="flipCard()">Create Account</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form (Back) -->
+                <div class="flip-card-back">
+                    <div class="form-container">
+                        
+                        <form id="registerForm" class="auth-form">
+                            <div class="input-group">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="registerEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerPassword" name="password" placeholder="Create password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                                    <i class="fas fa-eye" id="registerPasswordIcon"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye" id="confirmPasswordIcon"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth" placeholder="Date of Birth" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="Mobile Number" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Create Account</button>
+                        </form>
+                        
+                        <div class="form-footer">
+                            <p>Already have an account?
+                                <button class="flip-btn" onclick="flipCard()">Sign In</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+  </div>
+    <script src="login.js"></script>
+</body>
+</html>

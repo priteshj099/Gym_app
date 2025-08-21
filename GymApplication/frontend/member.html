@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE - Member Dashboard</title>
+    <link rel="stylesheet" href="member.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <h1>FORGE</h1>
+            </div>
+            <p class="tagline">Welcome Back, Champion!</p>
+        </div>
+
+        <!-- Member Status Card -->
+        <div class="member-card">
+            <div class="member-header">
+                <div class="member-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h2>You Are Already a Member!</h2>
+                <p class="member-subtitle">Your fitness journey continues with us</p>
+            </div>
+
+            <div class="member-info">
+                <div class="status-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Active Membership</span>
+                </div>
+
+                <div class="membership-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Current Plan</h4>
+                            <p>3 Months Membership</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Valid Until</h4>
+                            <p>March 15, 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Days Remaining</h4>
+                            <p>67 Days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="member-actions">
+                <button class="action-btn primary" onclick="viewDashboard()">
+                    <i class="fas fa-tachometer-alt"></i>
+                    View Dashboard
+                </button>
+                <button class="action-btn secondary" onclick="renewMembership()">
+                    <i class="fas fa-sync-alt"></i>
+                    Renew Membership
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Access Features -->
+        <div class="quick-access">
+            <h3>Quick Access</h3>
+            <div class="access-grid">
+                <div class="access-card" onclick="bookClass()">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h4>Book Classes</h4>
+                    <p>Reserve your spot in group classes</p>
+                </div>
+
+                <div class="access-card" onclick="viewSchedule()">
+                    <i class="fas fa-dumbbell"></i>
+                    <h4>Workout Schedule</h4>
+                    <p>Check your personal training sessions</p>
+                </div>
+
+                <div class="access-card" onclick="trackProgress()">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Track Progress</h4>
+                    <p>Monitor your fitness journey</p>
+                </div>
+
+                <div class="access-card" onclick="contactTrainer()">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Contact Trainer</h4>
+                    <p>Get in touch with your personal trainer</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Benefits -->
+        <div class="benefits-section">
+            <h3>Your Member Benefits</h3>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>Full gym access</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>All equipment usage</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>Personal trainer consultation</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>Nutrition guidance</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>Group classes access</span>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-check"></i>
+                    <span>Locker & shower facilities</span>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="clearSession()"></button>
+
+        <!-- Navigation Links -->
+            <a href="Home.html" class="nav-btn" onclick="sessionStorage.clear()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <script src="member.js"></script>
+</body>
+</html>

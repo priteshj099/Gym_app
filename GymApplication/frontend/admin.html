@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORGE - Member Management</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo">
+                <img src="logo.png" height="60px">
+                <h1>FORGE</h1>
+            </div>
+            <p class="tagline">Member Management Dashboard</p>
+        </div>
+
+        <!-- Admin Panel Header -->
+        <div class="admin-header">
+            <h2>All Subscribed Members</h2>
+            <div class="admin-actions">
+                <button class="refresh-btn" onclick="refreshMembers()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Data
+                </button>
+                <div class="member-count">
+                    <i class="fas fa-users"></i>
+                    <!-- Aligned ID with JS: memberCount -->
+                    <span id="memberCount">Loading...</span> Members
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <!-- Aligned ID with JS: searchBar -->
+                <input type="text" id="searchBar" placeholder="Search by username or mobile number..." onkeyup="searchMembers()">
+            </div>
+            <div class="filter-container">
+                <!-- Aligned ID with JS: filterDropdown -->
+                <select id="filterDropdown" onchange="filterMembers()">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Members Table -->
+        <div class="members-container">
+            <!-- Updated table header to reflect the backend data keys -->
+            <div class="table-header">
+                <div class="header-cell">Username</div>
+                <div class="header-cell">Mobile Number</div>
+                <div class="header-cell">Plan Type</div>
+                <div class="header-cell">Amount</div>
+                <div class="header-cell">Status</div>
+                <div class="header-cell">Actions</div>
+            </div>
+            
+            <div id="membersTable" class="members-table">
+                <!-- Aligned ID with JS: membersList and updated to use status classes -->
+                <!-- Loading state moved inside the membersList div for dynamic replacement -->
+                <div id="membersList">
+                    <div class="loading-state" id="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading members data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <!-- Aligned IDs with JS: monthlySubs -->
+                    <h3 id="monthlySubs">0</h3>
+                    <p>Monthly Members</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+                <div class="stat-content">
+                    <!-- Aligned IDs with JS: quarterlySubs -->
+                    <h3 id="quarterlySubs">0</h3>
+                    <p>3 Months Members</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <div class="stat-content">
+                    <!-- Aligned IDs with JS: yearlySubs -->
+                    <h3 id="yearlySubs">0</h3>
+                    <p>Yearly Members</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-content">
+                    <!-- ID is already aligned with JS: totalRevenue -->
+                    <h3 id="totalRevenue">₹0</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="navigation">
+            <a href="plans.html" class="nav-btn">
+                <i class="fas fa-credit-card"></i>
+                View Plans
+            </a>
+            <a href="Home.html" class="nav-btn" onclick="sessionStorage.clear()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <!-- Updated button to use an ID for easier event handling in JS -->
+                <span id="closeModalBtn" class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p>Are you sure you want to delete this member?</p>
+                <div class="member-details">
+                    <p><strong>Username:</strong> <span id="deleteUsername"></span></p>
+                    <p><strong>Mobile:</strong> <span id="deleteMobile"></span></p>
+                    <p><strong>Subscription:</strong> <span id="deleteSubscription"></span></p>
+                </div>
+                <p class="warning-text">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <!-- Updated buttons to use IDs for event handling in JS -->
+                <button class="cancel-btn" id="cancelDelete">Cancel</button>
+                <button class="delete-confirm-btn" id="confirmDelete">
+                    <i class="fas fa-trash"></i>
+                    Delete Member
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add a message box for a better user experience than alerts -->
+    <div id="messageBox" class="message"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
